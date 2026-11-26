@@ -141,6 +141,9 @@
   <ItemGroup>
     <ClCompile Include="You Stick We Stick.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\x64\Release\static\index.html" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

@@ -1,20 +1,22 @@
-// You Stick We Stick.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <httplib.h>
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	httplib::Server http;
+	
+    http.set_default_headers({
+        {"Access-Control-Allow-Origin", "*"},
+        {"Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"},
+        {"Access-Control-Allow-Headers", "Content-Type, Authorization"}
+        });
+
+    http.Options(".*", [](const httplib::Request&, httplib::Response& res) {
+        res.status = 204;
+        });
+
+    http.set_mount_point("/", "./static");
+
+    std::cout << "Listening to 0.0.0.0:8080";
+    http.listen("0.0.0.0", 8080);
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
