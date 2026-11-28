@@ -143,6 +143,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\x64\Release\static\index.html" />
+    <None Include="config.json" />
+    <None Include="static\dashboard.html" />
+    <None Include="static\index.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="static\img\connect.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

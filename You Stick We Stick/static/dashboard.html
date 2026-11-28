@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>You Stick We Stick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: blanchedalmond;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 400%;
+            -webkit-text-stroke: 2px black;
+            text-shadow: 4px 4px 0px #000;
+        }
+
+        /* yes, ai made the following CSS */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px;
+        }
+
+            .tabs button {
+                font-family: 'Luckiest Guy', cursive;
+                font-size: 20px;
+                color: #333;
+                background: #f5deb3;
+                border: 3px solid #333;
+                border-radius: 12px;
+                padding: 12px 24px;
+                cursor: pointer;
+                box-shadow: 3px 3px 0 #333;
+                transition: 0.15s;
+            }
+
+                .tabs button:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 3px 6px 0 #333;
+                }
+
+                .tabs button.active {
+                    background: #ffcc66;
+                    transform: translateY(2px);
+                    box-shadow: 1px 1px 0 #333;
+                }
+
+        .recent-projs {
+            margin: 40px auto;
+            max-width: 1000px;
+            color: #333;
+        }
+
+        .recent-projs h1 {
+            color: yellow;
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .projgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* also ai */
+        .project-card {
+            background: #fff3d6;
+            border: 3px solid #333;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 #333;
+            text-align: left;
+        }
+
+            .project-card img {
+                width: 100%;
+                height: 160px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .project-card h3 {
+                font-family: 'Luckiest Guy', cursive;
+                font-size: 23px;
+                margin: 15px 15px 5px;
+            }
+
+            .project-card p {
+                font-family: 'Nunito', sans-serif;
+                margin: 5px 15px 18px;
+            }
+       
+
+
+    </style>
+</head>
+<body>
+    <div class="tabs">
+        <button class="active" onclick="showtab('dashboard')">Dashboard</button>
+        <button onclick="showtab('projects')">Projects</button>
+        <button onclick="showtab('shop')">Shop</button>
+    </div>
+    <div id="dashboard" class="tab-content">
+        <h1>Welcome Back!</h1>
+        <section class="recent-projs">
+            <h1>Recent Projects</h1>
+            <div class="projgrid">
+                <div class="project-card">
+                    <img src="ok" alt="Project Image" />
+                    <h3>Exclusion</h3>
+                    <p>Notepad, Office and Word all in one!</p>
+                </div>
+                <div class="project-card">
+                    <img src="ok" alt="Project Image" />
+                    <h3>Exclusion</h3>
+                    <p>Notepad, Office and Word all in one!</p>
+                </div>
+                <div class="project-card">
+                    <img src="ok" alt="Project Image" />
+                    <h3>Exclusion</h3>
+                    <p>Notepad, Office and Word all in one!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="projects" class="tab-content" style="display:none">
+    </div>
+
+    <div id="shop" class="tab-content" style="display:none">
+    </div>
+</body>
+<script>
+
+function showtab(tab) {
+    document.querySelectorAll(".tab-content").forEach(el => { 
+        el.style.display = "none";
+    })
+
+    document.querySelectorAll(".tabs button").forEach(el => {
+        el.classList.remove("active");
+    })
+
+    document.getElementById(tab).style.display = "block";
+    document.querySelector(`button[onclick="showtab('${tab}')"]`).classList.add("active");
+}
+</script>
+</html>

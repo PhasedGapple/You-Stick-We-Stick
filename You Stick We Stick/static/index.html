@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>You Stick We Stick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: blanchedalmond;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 400%;
+            -webkit-text-stroke: 2px black;
+            text-shadow: 4px 4px 0px #000;
+        }
+
+
+        .desc {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 150%;
+            color: #493b30;
+            margin-top: -10px;
+        }
+
+        .connect {
+            display: inline-block;
+            font-family: "Luckiest Guy", cursive;
+            font-size: 24px;
+            color: white;
+            background: #ec3750;
+            padding: 16px 30px;
+            border: 3px solid black;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 5px 5px 0 black;
+            transition: 0.15s;
+        }
+
+        .connect:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 black;
+        }
+
+        .support-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 320px;
+            font-family: "Nunito", sans-serif;
+            z-index: 9999;
+        }
+
+        .support-hdr {
+            background: #ec3750;
+            color: white;
+            padding: 16px 20px;
+            border: 3px solid black;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .support-wndw {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(15px) scale(0.96);
+            transform-origin: bottom right;
+            transition: height 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+            background: #fff1d6;
+            border: 0 solid black;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 4px 4px 0 black;
+            box-sizing: border-box;
+        }
+
+        .support-wndw.open {
+            height: 380px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            border: 3px solid black;
+        }
+
+        .faq-box {
+            padding: 18px;
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: white;
+            border: 2px solid black;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0 black;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .faq-item summary {
+            padding: 12px;
+            color: #493b30;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            float: right;
+            color: #ec3750;
+            font-size: 20px;
+        }
+
+        .faq-item[open] summary::after {
+            content: '-';
+        }
+
+        .faq-item p {
+            padding: 0 12px 12px;
+            margin: 0;
+            color: #493b30;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+    </style>
+    <script>
+function toggle() { 
+    const window = document.getElementById('support-wndw');
+    const icon   = document.getElementById('support-icon');
+
+    window.classList.toggle('open');
+    icon.textContent = window.classList.contains('open') ? 'x' : '+';
+}
+    </script>
+</head>
+<body>
+    <h1>You Stick, We Stick</h1>
+    <h3 class="desc">Design Stickers, Get Stickers, Repeat!</h3>
+    <img style="width: 400px; height: auto; display: block; margin: auto;" src="/img/connect.png" />
+    <a href="/redirect/login" class="connect">Connect with Hack Club</a>
+    <img style="width: 400px; height: auto; display: block; margin: auto;" src="/img/connect2.png" />
+    <div class="support-widget">
+        <div class="support-hdr" onclick="toggle()"><span>FAQ</span><span id="support-icon">+</span></div>
+        <div class="support-wndw" id="support-wndw">
+            <div class="faq-box">
+                <details class="faq-item">
+                    <summary>Am I allowed to use AI for stickers?</summary>
+                    <p>You are prohibited to use AI for the sticker-design, though you can use AI for ideas.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How long does it take to receive the stickers?</summary>
+                    <p>The Stickers get printed in bulk every 3 weeks. After that it may take a few days for them to be given to a shipping compnany. Then it may take a few days to a few weeks depending on your location. On some nearby locations we could possibly even give you the stickers by hand if you are lucky.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

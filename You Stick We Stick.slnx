@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="You Stick We Stick/You Stick We Stick.vcxproj" />
+  <Project Path="You Stick We Stick/You Stick We Stick.vcxproj" Id="f1060e31-b481-461d-9ce6-1758ceda5730" />
 </Solution>
