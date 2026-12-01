@@ -3,6 +3,7 @@
 <head>
     <title>You Stick We Stick</title>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -96,9 +97,175 @@
                 font-family: 'Nunito', sans-serif;
                 margin: 5px 15px 18px;
             }
-       
 
+        /* i modified the tabs button to make this one */
+        .inbox {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            color: #333;
+            background-color: yellow;
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #333;
+            transition: 0.15s;
+        }
+        .inbox:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 6px 0 #333;
+        }
 
+        .inbox:active {
+            transform: translateY(2px);
+            box-shadow: 1px 1px 0 #333;
+        }
+
+        .createproj {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            color: #333;
+            background-color: springgreen;
+            border: 3px solid #333;
+            border-radius: 12px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #333;
+            transition: 0.15s;
+        }
+
+        .createproj:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 6px 0 #333;
+        }
+
+        .createproj:active {
+            transform: translateY(2px);
+            box-shadow: 1px 1px 0 #333;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup {
+            background-color: blanchedalmond;
+            border: 3px solid #333;
+            border-radius: 14px;
+            padding: 25px;
+            width: 350px;
+            box-shadow: 5px 5px 0 #333;
+            color: #333;
+        }
+
+            .popup button {
+                font-family: 'Fredoka', sans-serif;
+                font-size: 20px;
+                color: #333;
+                background-color: springgreen;
+                border: 3px solid #333;
+                border-radius: 12px;
+                padding: 12px 24px;
+                cursor: pointer;
+                box-shadow: 3px 3px 0 #333;
+                transition: 0.15s;
+            }
+
+            .popup button:hover {
+                transform: translateY(-3px);
+                box-shadow: 3px 6px 0 #333;
+            }
+
+            .popup h2 {
+                font-family: 'Fredoka', sans-serif;
+                font-size: 40px;
+                color: #333;
+            }
+
+            .popup input, .popup textarea {
+                width: 90%;
+                font-family: "Nunito", sans-serif;
+                font-size: 17px;
+                color: #333;
+                background: #fff3d6;
+                border: 3px solid #333;
+                border-radius: 10px;
+                padding: 12px;
+                margin: 8px 0;
+                outline: none;
+                box-shadow: 2px 2px 0 #333;
+                transition: 0.15s;
+            }
+
+                .popup input:focus, .popup textarea:focus {
+                    background: white;
+                    box-shadow: 4px 4px 0 #820404;
+                    transform: translate(-1px, -1px);
+                }
+
+                .popup input::placeholder, .popup.textarea::placeholder {
+                    color: #888;
+                    font-weight: 600;
+                }
+
+                .popup textarea {
+                    resize: none;
+                    min-height: 100px;
+                }
+
+                .file-upload {
+                    width: 100%;
+                    box-sizing: border-box;
+                    background: #fff3d6;
+                    border: 3px dashed #333;
+                    border-radius: 14px;
+                    padding: 25px 15px;
+                    margin: 15px 0;
+                    cursor: pointer;
+                    transition: 0.15s;
+                    font-family: 'Nunito', sans-serif;
+                }
+
+                    .file-upload:hover, .file-upload.dragover {
+                        background: #fff;
+                        border-color: #820404;
+                        transform: translateY(-2px);
+                    }
+
+                .file-upload {
+                    font-size: 40px;
+                    margin-bottom: 8px;
+                }
+
+                .file-upload h3 {
+                    font-family: 'Fredoka', sans-serif;
+                    font-size: 21px;
+                    margin: 5px;
+                }
+
+                .file-upload p {
+                    font-size: 14px;
+                    color: #777;
+                    margin: 5px;
+                }
+
+                .file-upload button {
+                    margin-top: 12px;
+                }
+
+                .file-name {
+                    font-family: 'Nunito', sans-serif;
+                    font-size: 14px;
+                    font-weight: 700;
+                    margin-top: 12px;
+                    overflow-wrap: anywhere;
+                }
     </style>
 </head>
 <body>
@@ -132,6 +299,31 @@
     </div>
 
     <div id="projects" class="tab-content" style="display:none">
+        <br />
+        <button class="inbox" onclick="">Inbox</button>
+        <button class="createproj" onclick="openPopup1()">Submit Sticker</button>
+
+        <div class="popup-overlay" id="createPopup1">
+            <div class="popup">
+                <h2>Submit Sticker</h2>
+                <input type="text" id="projectName" placeholder="Project Name" />
+                <br />
+                <textarea id="description" placeholder="Project Description"></textarea>
+                <br />
+                <div class="file-upload" id="fileUpload">
+                    <h3>Drop your files here!</h3>
+                    <p>or browse from your computer</p>
+                    <button type="button" onclick="document.getElementById('projectFiles').click()">Browse Files</button>
+
+                    <input type="file" id="projectFiles" accept=".svg,image/svg+xml" multiple hidden />
+
+                    <div class="file-name" id="fileName">No files Selected</div>
+                </div>
+                <br />
+                <button style="background: #e21d21;" onClick="undoPopup1()">Cancel</button>
+                <button onclick="submitSticker()">Submit</button>
+            </div>
+        </div>
     </div>
 
     <div id="shop" class="tab-content" style="display:none">
@@ -151,5 +343,80 @@ function showtab(tab) {
     document.getElementById(tab).style.display = "block";
     document.querySelector(`button[onclick="showtab('${tab}')"]`).classList.add("active");
 }
+
+function openPopup1() {
+    document.getElementById("createPopup1").style.display = "flex";
+}
+function undoPopup1() {
+    document.getElementById("createPopup1").style.display = "none";
+}
+
+
+const upload = document.getElementById("fileUpload");
+const fileInput = document.getElementById("projectFiles");
+const fileName = document.getElementById("fileName");
+
+fileInput.addEventListener("change", () => {
+    if (Array.from(fileInput.files).some(f => !f.name.toLowerCase().endsWith(".svg"))) {
+        fileInput.value = "";
+        fileName.textContent = "Only SVG files are supported";
+        return;
+    }
+
+    fileName.textContent = fileInput.files.length
+        ? Array.from(fileInput.files).map(f => f.name).join(", ")
+        : "No files selected";
+});
+
+upload.addEventListener("dragover", e => {
+    e.preventDefault();
+    upload.classList.add("dragover");
+});
+
+upload.addEventListener("dragleave", e => {
+    upload.classList.remove("dragover");
+});
+
+upload.addEventListener("drop", e => {
+    e.preventDefault();
+    upload.classList.remove("dragover");
+    if (Array.from(e.dataTransfer.files).some(f => !f.name.toLowerCase().endsWith(".svg"))) {
+        fileInput.value = "";
+        fileName.textContent = "Only SVG files are supported";
+        return;
+    }
+
+    fileInput.files = e.dataTransfer.files;
+    fileName.textContent = Array.from(fileInput.files).map(f => f.name).join(", ");
+});
+
+async function submitSticker() {
+    const name = document.getElementById("projectName").value;
+    const description = document.getElementById("description").value;
+    const files = document.getElementById("projectFiles").files;
+
+    if (!name || !description || files.length === 0) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    const data = new FormData();
+
+    data.append("name", name);
+    data.append("description", description);
+
+    for (const file of files) { 
+        data.append("files", file)
+    }
+
+    const response = await fetch("/stickers/submit", {
+        method: "POST",
+        body: data
+    });
+
+    undoPopup1();
+}
+
+
 </script>
 </html>

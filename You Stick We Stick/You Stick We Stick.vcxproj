@@ -142,7 +142,6 @@
     <ClCompile Include="You Stick We Stick.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\x64\Release\static\index.html" />
     <None Include="config.json" />
     <None Include="static\dashboard.html" />
     <None Include="static\index.html" />
