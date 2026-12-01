@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/You Stick We Stick/config.json
+/You Stick We Stick/sessions.db
+/You Stick We Stick/config.json

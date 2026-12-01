@@ -1,6 +1,0 @@
-{
-  "client-id": "6403a83acf660df0e555f7fdf8f3a38a",
-  "client-secret": "YOUR CLIENT SECRET",
-  "redirect_uri": "http://localhost:8080/auth/oauth/callback",
-  "port": 8080
-}
