@@ -111,7 +111,8 @@ bool init_db() {
         "user_id TEXT NOT NULL,"
         "name TEXT NOT NULL,"
         "description TEXT NOT NULL,"
-        "created_at INTEGER NOT NULL"
+        "created_at INTEGER NOT NULL,"
+        "status TEXT NOT NULL DEFAULT 'in_review'"
         ");"
 
         "CREATE TABLE IF NOT EXISTS sticker_files ("
@@ -124,6 +125,15 @@ bool init_db() {
         ");";
 
     if (sqlite3_exec(db, sticker_sql, nullptr, nullptr, nullptr) != SQLITE_OK)
+        return false;
+
+    const char* peels_sql =
+        "CREATE TABLE IF NOT EXISTS user_peels ("
+        "user_id TEXT PRIMARY KEY,"
+        "balance INTEGER NOT NULL DEFAULT 0"
+        ");";
+
+    if (sqlite3_exec(db, peels_sql, nullptr, nullptr, nullptr) != SQLITE_OK)
         return false;
 
     sqlite3_exec(db, "PRAGMA foreign_keys = ON;", nullptr, nullptr, nullptr);
@@ -312,6 +322,17 @@ int main()
             return;
         }
 
+        sqlite3_stmt* peel_stmt = nullptr;
+
+        sqlite3_prepare_v2(db,
+            "INSERT OR IGNORE INTO user_peels (user_id) VALUES (?)",
+            -1, &peel_stmt, nullptr);
+
+        sqlite3_bind_text(peel_stmt, 1, user_id.c_str(), -1, SQLITE_TRANSIENT);
+
+        sqlite3_step(peel_stmt);
+        sqlite3_finalize(peel_stmt);
+
         // Set session cookie.
         std::string cookie =
             "session=" + session +
@@ -385,8 +406,8 @@ int main()
             sqlite3_stmt* stmt = nullptr;
 
             sqlite3_prepare_v2(db,
-                "INSERT INTO stickers (user_id, name, description, created_at) "
-                "VALUES (?, ?, ?, ?)", -1, &stmt, nullptr);
+                "INSERT INTO stickers (user_id, name, description, created_at, status) "
+                "VALUES (?, ?, ?, ?, 'not_submitted')", -1, &stmt, nullptr);
 
             sqlite3_bind_text(stmt, 1, user_id.c_str(), -1, SQLITE_TRANSIENT);
             sqlite3_bind_text(stmt, 2, name.c_str(), -1, SQLITE_TRANSIENT);
@@ -438,6 +459,61 @@ int main()
 
             });
 
+            http.Post("/stickers/setreview", [](const httplib::Request& req, httplib::Response& res) {
+                std::string session = get_cookie(req, "session");
+                if (session.empty())
+                {
+                    send_error(res, 401, "Not Authorized");
+                    return;
+                }
+
+                std::string id = req.form.get_field("id");
+                
+
+                if (id.empty())
+                {
+                    send_error(res, 400, "Missing Sticker ID");
+                    return;
+                }
+
+                sqlite3_stmt* stmt = nullptr;
+
+                const char* sql =
+                    "UPDATE stickers SET status = 'in_review' "
+                    "WHERE id = ? AND user_id = ("
+                    "SELECT user_ID FROM sessions WHERE token = ? AND expires > ?"
+                    ") AND status = 'not_submitted'";
+
+                if (sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr) != SQLITE_OK) {
+                    send_error(res, 500, "Database Error");
+                    return;
+                }
+
+                sqlite3_bind_int(stmt, 1, std::stoi(id));
+                sqlite3_bind_text(stmt, 2, session.c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_int64(stmt, 3, time(nullptr));
+
+                int result = sqlite3_step(stmt);
+                int changed = sqlite3_changes(db);
+
+                sqlite3_finalize(stmt);
+
+                if (result != SQLITE_DONE)
+                {
+                    send_error(res, 500, "Database Error");
+                    return;
+                }
+
+                if (changed == 0)
+                {
+                    send_error(res, 500, "Sticker not found or already in review");
+                    return;
+                }
+
+                res.set_content(R"({"success":true})", "application/json");
+                });
+
+
             http.Get("/stickers", [](const httplib::Request& req, httplib::Response& res)
                 {
                     std::string session = get_cookie(req, "session");
@@ -473,7 +549,7 @@ int main()
 
 					sqlite3_stmt* stmt = nullptr;
 
-                    if (sqlite3_prepare_v2(db, "SELECT id, name, description, created_at FROM stickers WHERE user_id = ? ORDER BY created_at DESC", -1, &stmt, nullptr) != SQLITE_OK)
+                    if (sqlite3_prepare_v2(db, "SELECT id, name, description, created_at, status FROM stickers WHERE user_id = ? ORDER BY created_at DESC", -1, &stmt, nullptr) != SQLITE_OK)
                     {
                         send_error(res, 500, "Database Error");
                         return;
@@ -489,13 +565,97 @@ int main()
                             {"id", sqlite3_column_int64(stmt, 0)},
                             {"name", reinterpret_cast<const char*>(sqlite3_column_text(stmt, 1))},
                             {"description", reinterpret_cast<const char*>(sqlite3_column_text(stmt, 2))},
-                            {"created_at", sqlite3_column_int64(stmt, 3)}
+                            {"created_at", sqlite3_column_int64(stmt, 3)},
+							{"status", reinterpret_cast<const char*>(sqlite3_column_text(stmt, 4))}
                         });
 					}
 
                     sqlite3_finalize(stmt);
 
                     res.set_content(projects.dump(), "application/json");
+                });
+            http.Get(R"(/stickers/([0-9]+)/image)", [](const httplib::Request& req, httplib::Response& res) {
+                std::string session = get_cookie(req, "session");
+                if (session.empty())
+                {
+                    send_error(res, 401, "Not Authorized");
+                    return;
+                }
+
+                int sticker_id = std::stoi(req.matches[1]);
+
+                sqlite3_stmt* stmt = nullptr;
+                
+                const char* sql = // AI made the SQL string because I'm not that good at SQL
+                    "SELECT sf.data FROM sticker_files sf "
+                    "JOIN stickers s ON sf.sticker_id = s.id "
+                    "JOIN sessions sess ON sess.user_id = s.user_id "
+                    "WHERE s.id = ? AND sess.token = ? AND sess.expires > ? "
+                    "LIMIT 1";
+
+                if (sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr) != SQLITE_OK)
+                {
+                    send_error(res, 500, "Database Error");
+                    return;
+                }
+
+                sqlite3_bind_int(stmt, 1, sticker_id);
+                sqlite3_bind_text(stmt, 2, session.c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_int64(stmt, 3, time(nullptr));
+
+                if (sqlite3_step(stmt) != SQLITE_ROW)
+                {
+                    sqlite3_finalize(stmt);
+                    send_error(res, 404, "Sticker not found, now stop reading the network requests, please.");
+                    return;
+                }
+
+                const void* data = sqlite3_column_blob(stmt, 0);
+                int size = sqlite3_column_bytes(stmt, 0);
+
+                res.set_content(static_cast<const char*>(data), size, "image/svg+xml");
+
+                sqlite3_finalize(stmt);
+                });
+
+            http.Get("/peels", [](const httplib::Request& req, httplib::Response& res) {
+                std::string session = get_cookie(req, "session");
+                
+                if (session.empty())
+                {
+                    send_error(res, 401, "Not Authorized");
+                    return;
+                }
+
+                sqlite3_stmt* stmt = nullptr;
+
+                const char* sql =
+                    "SELECT p.balance FROM user_peels p "
+                    "JOIN sessions s ON s.user_id = p.user_id "
+                    "WHERE s.token = ? AND s.expires > ?";
+
+                if (sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr))
+                {
+                    send_error(res, 500, "Database Error");
+                    return;
+                }
+
+                sqlite3_bind_text(stmt, 1, session.c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_int64(stmt, 2, time(nullptr));
+
+                if (sqlite3_step(stmt) != SQLITE_ROW)
+                {
+                    sqlite3_finalize(stmt);
+                    send_error(res, 401, "Not Authorized");
+                    return;
+                }
+
+                int balance = sqlite3_column_int(stmt, 0);
+
+                sqlite3_finalize(stmt);
+
+                res.set_content(json({ {"balance", balance} }).dump(), "application/json");
+
                 });
 
     int port = config["port"].get<int>();

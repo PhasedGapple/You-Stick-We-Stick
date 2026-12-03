@@ -23,6 +23,7 @@
     <None Include="static\index.html" />
     <None Include="static\dashboard.html" />
     <None Include="config.json" />
+    <None Include="..\README.md" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="static\img\connect.png">
