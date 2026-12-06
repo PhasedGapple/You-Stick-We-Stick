@@ -27,7 +27,14 @@ Client ID and secret are from auth.hackclub.com you can make an application by e
 - You can check out the faq on the index page. - You can see your most 3 recent projects on the dashboard home.
 - You can see a concept of how it is supposed to look with this YSWS, this is the **main purpose** of this draft.
 ## Pictures
-Adding when I'm on PC
+**Index Page**: \
+<img width="1919" height="955" alt="image" src="https://github.com/user-attachments/assets/337c18be-0e26-45d7-90af-f5e3b5457b08" /> \
+**Dashboard**: \
+<img width="1917" height="1004" alt="image" src="https://github.com/user-attachments/assets/f6f31c33-18a2-4093-b1c2-a7a643838a1e" /> \
+**Projects Page**: \
+<img width="1919" height="952" alt="image" src="https://github.com/user-attachments/assets/83fb24d6-e89f-4f61-af02-d31ea4df7b14" /> \
+**Shop**: \
+<img width="1919" height="949" alt="image" src="https://github.com/user-attachments/assets/f3d9c230-1177-465f-9383-b078e383fb78" />
 ## Assets
 All required files for the app are in the static folder. Make sure the static folder also exists in the compiled application folder.
 ## Usage of AI
